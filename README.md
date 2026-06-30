@@ -47,17 +47,40 @@ docker run --name pg-city-guide -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=p
 - **Терминальный интерфейс:** Работает в стандартном потоке ввода/вывода (консоль).
 
 ## Как запустить
-Перейдите в корень проекта и выполните сборку (необязательно, если скрипт собирает на лету, но рекомендуется для компиляции CLI):
-```bash
-./mvnw clean package -DskipTests
-```
 
-Запустить REST-сервер и интерактивное терминальное меню:
-```bash
-./run-cli.sh
-```
+### 1. Сборка проекта
+Для начала скомпилируйте проект в `.jar` файл:
+- **Linux / macOS:** `./mvnw clean package`
+- **Windows (CMD/PowerShell):** `mvnw.cmd clean package`
 
-Либо классический запуск только бэкенда (без CLI):
-```bash
-java -jar target/city_guide-0.0.1-SNAPSHOT.jar
-```
+---
+
+### 2. Запуск ТОЛЬКО бэкенда
+Стандартный вариант, запускающий только REST API сервер на порту 8080.
+- **Универсальный способ через JAR (Windows/Linux/macOS):**
+  ```bash
+  java -jar target/city_guide-0.0.1-SNAPSHOT.jar
+  ```
+- **Либо через Maven:**
+  - **Linux/macOS:** `./mvnw spring-boot:run`
+  - **Windows:** `mvnw.cmd spring-boot:run`
+
+---
+
+### 3. Запуск С терминальным интерфейсом
+Помимо сервера запускается интерактивное консольное меню для удобного тестирования всех эндпоинтов.
+
+- **На Linux / macOS:**
+  Используйте готовый скрипт (он автоматически освободит порт 8080 при конфликте и запустит приложение):
+  ```bash
+  ./run-cli.sh
+  ```
+- **На Windows (CMD/PowerShell):**
+  Запустите через Maven с передачей флага для активации интерфейса:
+  ```cmd
+  mvnw.cmd spring-boot:run -Dspring-boot.run.arguments="--cli.enabled=true"
+  ```
+- **Универсальный способ через скомпилированный JAR (любая ОС):**
+  ```bash
+  java -jar target/city_guide-0.0.1-SNAPSHOT.jar --cli.enabled=true
+  ```
